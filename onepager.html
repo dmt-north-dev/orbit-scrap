@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBIT SCRAP — Game Design Onepager (GamesUp42)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306090f'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2322d3ee'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #080c14;
+      --card: #101725;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 28px 20px 56px;
+    }
+    .page { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+    h1 { font-size: 36px; font-weight: 900; letter-spacing: 0.05em; }
+    .sub { font-size: 14px; color: var(--muted); max-width: 620px; margin-top: 6px; }
+    .play-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1120; text-decoration: none; font-weight: 800;
+      font-size: 14px; padding: 12px 22px; border-radius: 10px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card h2 {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 8px;
+    }
+    .card h2.amber { color: var(--amber); }
+    .card h2.emerald { color: var(--emerald); }
+    .card p, .card li { font-size: 13px; color: var(--text); }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12); border: 1px solid var(--border); color: var(--text);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); vertical-align: top; }
+    td:nth-child(2), th:nth-child(2) { white-space: nowrap; }
+    th { color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    footer { margin-top: 22px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 720px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="kicker">Onepager · GamesUp42 AI Game Designer Prototype</div>
+        <h1>ORBIT SCRAP («Орбитальный Слом»)</h1>
+        <p class="sub">Инкрементальный рогалайт про разборку орбитальных остовов: тактический риск/награда в стиле <em>Dome Keeper</em> + <em>Hardspace: Shipbreaker</em> с короткими сменами и глубокой мета-прогрессией.</p>
+      </div>
+      <a class="play-btn" href="./index.html">Запустить прототип →</a>
+    </header>
+
+    <div class="grid-3">
+      <div class="card">
+        <h2 class="amber">Жанр и платформа</h2>
+        <p>Incremental / Roguelite / Management (top-down 2D Canvas). Целевая платформа полной версии — <strong>Steam (PC / Steam Deck)</strong>.</p>
+        <div class="pill-row">
+          <span class="pill">HTML5 Canvas 2D</span>
+          <span class="pill">Web Audio SFX</span>
+          <span class="pill">0 внешних зависимостей</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Ощущение и крючок</h2>
+        <p>Срезай крепления вращающихся остовов плазморезом, лови магнитом реакторы с таймером взрыва и решай: <strong>уйти после квоты или рискнуть в «Фазе Жадности» за ×2.5</strong>.</p>
+      </div>
+      <div class="card">
+        <h2 class="emerald">Объём прототипа</h2>
+        <p><strong>30–60+ минут</strong> живого геймплея: 5 классов кораблей + бесконечный <em>Разлом Омега</em>, 40 уровней улучшений, 12 стакающихся модулей и 10 достижений.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="amber">Core Loop (1 смена = 95–130 сек)</h2>
+        <ul>
+          <li><strong>Срез:</strong> облетаешь вращающийся остов (WASD + Shift), режешь крепления ценных узлов плазморезом (ЛКМ), контролируя нагрев.</li>
+          <li><strong>Доставка:</strong> магнит (ПКМ/E или авто-захват) вытягивает лом, чёрные ящики, крио-ячейки и нестабильные реакторы (18 с до взрыва — ×2.5 при спасении) в шлюз сброса.</li>
+          <li><strong>Угрозы:</strong> микрометеориты, пиратские дроны (можно разрезать ради редкого дропа), гравитационные воронки.</li>
+          <li><strong>Эвакуация / Жадность:</strong> после квоты открывается кнопка эвакуации (F); каждый лишний шаг поднимает множитель до ×2.5 и спавнит редкие капсулы.</li>
+          <li><strong>Ангар и драфт:</strong> кредиты и энергоядра уходят в 4 ветки улучшений + выбор 1 из 3 модулей (<em>Цепная дуга</em>, <em>Форсаж</em>, <em>Чёрный транспондер</em> и др.).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Коммерческий потенциал (Steam)</h2>
+        <ul>
+          <li><strong>Целевая аудитория:</strong> фанаты <em>Dome Keeper</em>, <em>Hardspace: Shipbreaker</em>, <em>Vampire Survivors</em>, <em>Brotato</em> и «вечерних» 20-минутных сессий.</li>
+          <li><strong>УТП:</strong> сочетание физической разборки вращающихся модульных кораблей с коротким рогалайт-билдостроением и жадной эвакуацией.</li>
+          <li><strong>План цены и формата:</strong> $6.99–$9.99 в Steam, отличная читаемость под Steam Deck, встроенный бесконечный режим для стримов и реиграбельности.</li>
+          <li><strong>Вертикальный срез готов:</strong> работает в окне инкогнито без установки и регистрации, сохраняет прогресс в <code>localStorage</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2 class="emerald">План производства полной версии (до 6 месяцев соло с AI)</h2>
+      <table>
+        <thead>
+          <tr><th>Этап</th><th>Срок</th><th>Ключевой результат</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Перенос ядра и арт-пайплайн</strong></td><td>Месяц 1–2</td><td>Перенос в Godot 4 / Electron+WebGL, единый индустриальный пиксель/вектор арт, шейдеры плазмы и разрушаемой обшивки.</td></tr>
+          <tr><td><strong>2. Глубина контента</strong></td><td>Месяц 3–4</td><td>12 типов кораблей, 3 босса-флагмана, 35+ модулей и синергий, 3 класса буксира, сюжетные логи экипажей.</td></tr>
+          <tr><td><strong>3. Полировка и Steam</strong></td><td>Месяц 5</td><td>Плейтесты, баланс кривой 3–6 часов, поддержка геймпада/Steam Deck, саундтрек, Steam Achievements и Cloud Saves.</td></tr>
+          <tr><td><strong>4. Демо и релиз</strong></td><td>Месяц 6</td><td>Публичная демоверсия на Steam Next Fest, сбор вишлистов, финал QA и релиз v1.0.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="amber">Использование AI при создании прототипа</h2>
+      <ul>
+        <li><strong>Инструменты:</strong> Claude / AI-ассистент разработки, Node.js test runner (автоматическая проверка формул прогрессии и баланса).</li>
+        <li><strong>Что делегировано AI:</strong> генерация каркаса Canvas 2D рендера, процедурных звуков Web Audio, таблицы данных кораблей/модулей и первичной вёрстки UI и onepager.</li>
+        <li><strong>Что решалось и проверялось человеком:</strong> выбор коммерческого жанра под 6-месячный скоуп, дизайн механики «Фазы Жадности» и нестабильных реакторов, кривая цен апгрейдов под 30+ минут игры, удобство управления (добавлен авто-магнит для комфортной игры на мыши/тачпаде) и верификация баланса тестами.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <span>Автор: Питаев Дмитрий · Telegram: @dmt_north · Санкт-Петербург</span>
+      <span>Прототип: <a href="./index.html" style="color:var(--cyan)">./index.html</a></span>
+    </footer>
+  </div>
+</body>
+</html>
