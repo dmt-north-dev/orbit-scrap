@@ -16,23 +16,27 @@
       <div class="hud-cluster">
         <div class="hud-card" id="sector-card">
           <div class="hud-label" id="hud-sector-code">SEC-01</div>
-          <div class="hud-value tabular" id="hud-timer">01:35</div>
-          <div class="hud-sub" id="hud-phase">Сбор лома</div>
+          <div class="hud-value tabular" id="hud-timer">01:40</div>
+          <div class="hud-sub" id="hud-phase">Сбор до квоты</div>
         </div>
         <div class="hud-card accent-amber" id="quota-card">
           <div class="hud-label">Квота смены</div>
-          <div class="hud-value tabular" id="hud-quota">0 / 320</div>
+          <div class="hud-value tabular" id="hud-quota">0 / 340</div>
           <div class="meter"><div class="meter-fill quota" id="meter-quota" style="width:0%"></div></div>
           <div class="hud-sub tabular" id="hud-mult">Множитель ×1.00</div>
         </div>
         <div class="hud-card">
           <div class="hud-label">Кредиты / Ядра</div>
           <div class="hud-value tabular" id="hud-wallet">0 ₵</div>
-          <div class="hud-sub tabular" id="hud-cores">Ядер: 0 · Комбо ×1</div>
+          <div class="hud-sub tabular" id="hud-cores">Ядер: +0 · Комбо ×1</div>
         </div>
       </div>
 
       <div class="hud-actions">
+        <button id="btn-emp" class="emp-pill ready" type="button" title="EMP-импульс (Q)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span id="hud-emp-label">EMP [Q]</span>
+        </button>
         <button id="btn-extract-now" class="extract-pill hidden" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           Эвакуация (F)
@@ -54,7 +58,7 @@
           <div class="hud-label">Корпус</div>
           <div class="hud-value tabular" id="hud-hull">100 / 100</div>
           <div class="meter"><div class="meter-fill hull" id="meter-hull" style="width:100%"></div></div>
-          <div class="hud-sub tabular" id="hud-shield-text">Щит: 40 / 40</div>
+          <div class="hud-sub tabular" id="hud-shield-text">Щит: 45 / 45</div>
           <div class="meter" style="height:4px;margin-top:3px"><div class="meter-fill shield" id="meter-shield" style="width:100%"></div></div>
         </div>
         <div class="hud-card" id="heat-card">
@@ -62,6 +66,11 @@
           <div class="hud-value tabular" id="hud-heat">0%</div>
           <div class="meter"><div class="meter-fill heat" id="meter-heat" style="width:0%"></div></div>
           <div class="hud-sub" id="hud-heat-state">Норма</div>
+        </div>
+        <div class="hud-card" id="magnet-card">
+          <div class="hud-label">Мульти-магнит</div>
+          <div class="hud-value tabular" id="hud-magnet">0 / 2</div>
+          <div class="hud-sub" id="hud-magnet-hint">Space — бросок</div>
         </div>
       </div>
 
@@ -71,9 +80,10 @@
           <span><b>WASD</b> тяга</span>
           <span><b>Shift</b> форсаж</span>
           <span><b>ЛКМ</b> плазморез</span>
-          <span><b>ПКМ / E</b> магнит</span>
+          <span><b>ПКМ / E</b> захват</span>
+          <span><b>Space</b> грави-бросок</span>
+          <span><b>Q</b> EMP</span>
           <span><b>F</b> эвакуация</span>
-          <span><b>Esc</b> пауза</span>
         </div>
       </div>
     </div>
@@ -84,25 +94,24 @@
   <!-- Title Overlay -->
   <div id="screen-title" class="overlay">
     <div class="panel hero-panel">
-      <div class="kicker">Prototype v1.0 · Steam-oriented Vertical Slice</div>
+      <div class="kicker">Prototype v2.0 · Steam-oriented Vertical Slice</div>
       <h1 class="hero-title">ORBIT SCRAP</h1>
       <p class="hero-subtitle">
-        Инкрементальный рогалайт о разборке орбитальных остовов. Режь крепления плазморезом,
-        вытягивай ядра и нестабильные реакторы в шлюз сброса, балансируй риск в «Фазе Жадности»
-        и собирай синергии модулей между сменами.
+        Инкрементальный рогалайт о двухслойной разборке орбитальных остовов. Срезай бронеплиты и бортовые турели,
+        вытягивай ядра мульти-магнитом, швыряй обломки в дронов и балансируй риск в «Фазе Жадности».
       </p>
       <div class="hero-grid">
         <div class="hero-stat">
-          <div class="hs-title">Риск / Награда</div>
-          <div class="hs-desc">Закрыл квоту — уходи безопасно или оставайся в «Фазе Жадности» до ×2.5 под градом дронов.</div>
+          <div class="hs-title">2 слоя + Турели</div>
+          <div class="hs-desc">Вскрывай внешнюю броню, чтобы добраться до ядер и реакторов. Срезай охранные турели на лом!</div>
         </div>
         <div class="hero-stat">
-          <div class="hs-title">4 ветки + 12 модулей</div>
-          <div class="hs-desc">40 уровней улучшений буксира и стакающиеся модули: цепная дуга, крио-клапан, квантовый бур.</div>
+          <div class="hs-title">Мульти-магнит + Таран</div>
+          <div class="hs-desc">Держи до 6 объектов на грави-тросах и швыряй их (Space) в шлюз за +20% или в дронов!</div>
         </div>
         <div class="hero-stat">
-          <div class="hs-title">30+ мин прогрессии</div>
-          <div class="hs-desc">5 классов кораблей, бесконечный Разлом Омега, 10 достижений и автосохранение.</div>
+          <div class="hs-title">EMP, 14 модулей, 5 классов</div>
+          <div class="hs-desc">EMP-разряд (Q), дроны-мародёры, тактический радар, бесконечный Разлом Омега и автосейв.</div>
         </div>
       </div>
       <div class="btn-row">
@@ -178,7 +187,7 @@
       </p>
       <div id="relic-choices" class="relic-grid"></div>
       <div class="btn-row" style="justify-content:flex-end">
-        <button id="btn-skip-relic" class="btn btn-sm" type="button">Пропустить (+150 ₵)</button>
+        <button id="btn-skip-relic" class="btn btn-sm" type="button">Пропустить (+180 ₵)</button>
       </div>
     </div>
   </div>
@@ -203,7 +212,7 @@
       <div class="kicker">Пауза</div>
       <div class="hangar-title" style="margin-bottom:10px">Смена приостановлена</div>
       <p class="hero-subtitle" style="margin:0 auto 20px">
-        WASD / стрелки — тяга · Shift — форсаж · ЛКМ — плазморез · ПКМ / E — магнит · F — эвакуация после квоты.
+        WASD — тяга · Shift — форсаж · ЛКМ — плазморез · ПКМ/E — мульти-магнит · Space — грави-бросок (в шлюз или дрона) · Q — EMP · F — эвакуация.
       </p>
       <div class="btn-row">
         <button id="btn-resume" class="btn btn-primary" type="button">Продолжить</button>

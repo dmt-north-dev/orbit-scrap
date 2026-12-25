@@ -191,6 +191,44 @@ html, body {
   color: #ffffff;
 }
 
+.emp-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(8, 28, 44, 0.92);
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.emp-pill svg { width: 14px; height: 14px; }
+
+.emp-pill.ready {
+  border-color: #38bdf8;
+  color: #e0f2fe;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+.emp-pill.ready:hover {
+  background: rgba(56, 189, 248, 0.24);
+}
+
+.emp-pill.cooling {
+  opacity: 0.62;
+  border-color: var(--border);
+  color: var(--text-muted);
+  cursor: default;
+}
+
 @keyframes pulse-green {
   0%, 100% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.28); }
   50% { box-shadow: 0 0 26px rgba(16, 185, 129, 0.62); }
@@ -234,17 +272,17 @@ html, body {
 
 .toast-banner {
   position: fixed;
-  top: 18px;
+  top: 98px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(12, 18, 29, 0.96);
+  background: rgba(10, 16, 27, 0.94);
   border: 1px solid var(--amber);
   color: #fde68a;
-  padding: 8px 18px;
+  padding: 6px 16px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
   z-index: 30;
@@ -441,15 +479,15 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
-  padding-bottom: 16px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .hangar-title {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.04em;
 }
@@ -478,17 +516,17 @@ html, body {
 .tabs {
   display: flex;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
 }
 
 .tab-btn {
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.7);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -505,15 +543,15 @@ html, body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 11px;
 }
 
 .sector-card {
   text-align: left;
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: 9px;
+  padding: 7px 10px;
   cursor: pointer;
   color: var(--text);
   transition: border-color 0.15s, background 0.15s;
@@ -529,40 +567,40 @@ html, body {
 .upgrades-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 9px;
 }
 
 .branch-card {
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 11px 12px;
+  border-radius: 11px;
+  padding: 9px 10px;
 }
 
 .branch-head {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .up-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 7px 9px;
-  border-radius: 9px;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
   background: rgba(8, 12, 20, 0.82);
   border: 1px solid rgba(148, 163, 184, 0.12);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .up-row:last-child { margin-bottom: 0; }
-.up-name { font-size: 13px; font-weight: 700; color: var(--text); }
-.up-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-.up-stat { font-size: 11px; color: var(--cyan); margin-top: 3px; font-family: var(--font-mono); }
+.up-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.up-desc { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+.up-stat { font-size: 10.5px; color: var(--cyan); margin-top: 2px; font-family: var(--font-mono); }
 
 .up-buy {
   min-width: 112px;
@@ -674,8 +712,8 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 11px;
+  padding-top: 11px;
   border-top: 1px solid var(--border);
 }
 
